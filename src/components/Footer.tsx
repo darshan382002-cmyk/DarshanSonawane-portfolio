@@ -17,14 +17,13 @@ export default function Footer() {
               </span>
             </a>
             <p className="text-ink-400 text-sm leading-relaxed max-w-xs">
-              Software/AI Engineer & Data Analytics building high-performance web applications,
-              intelligent AI tools, and data-driven dashboards.
+              Data Analyst, Python Developer, AI/ML enthusiast, and web developer building clear, useful digital solutions.
             </p>
           </div>
 
           {/* Nav links */}
           <div className="md:text-center">
-            <h4 className="text-white font-semibold text-sm mb-4">Navigation</h4>
+            <h4 className="text-white font-semibold text-sm mb-4">Explore</h4>
             <div className="flex flex-wrap gap-x-5 gap-y-2 md:justify-center">
               {navLinks.map((link) => (
                 <a

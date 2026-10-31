@@ -5,7 +5,7 @@ import { useInView } from '@/hooks/useInView';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
-const projectTypes = ['Web Application', 'AI / RAG Tool', 'Dashboard', 'Automation', 'Other'];
+const projectTypes = ['Data Analytics', 'Python Development', 'AI / Machine Learning', 'Web Development', 'Other'];
 
 export default function Contact() {
   const { ref, inView } = useInView();
@@ -67,11 +67,10 @@ export default function Contact() {
             <span className="w-8 h-px bg-accent" />
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Let's Build Your Web Solution
+            Let's turn your idea into something useful
           </h2>
           <p className="mt-4 text-ink-300 text-lg">
-            Have a new project, custom web app, AI tool, or software engineering role in mind? Send a
-            project inquiry below or reach out directly.
+            Have a dataset, application idea, dashboard need, or role in mind? Send a note and let’s start a focused conversation.
           </p>
         </div>
 

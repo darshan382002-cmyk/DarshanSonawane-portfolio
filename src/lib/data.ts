@@ -1,17 +1,13 @@
 import {
-  Code2,
-  BrainCircuit,
-  Bot,
   BarChart3,
-  Server,
+  BrainCircuit,
+  BriefcaseBusiness,
+  Code2,
   Database,
-  Cloud,
-  GitBranch,
-  Cpu,
-  Layers,
-  FileSearch,
-  MessageSquare,
-  Workflow,
+  FileSpreadsheet,
+  Gauge,
+  Layers3,
+  LineChart,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -24,18 +20,32 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    icon: Code2,
-    title: 'Custom Web Applications',
+    icon: BarChart3,
+    title: 'Data Analytics',
     description:
-      'Responsive, clean web apps and websites tailored to your needs. Focused on intuitive user interfaces with React and fast, secure backends using Python & FastAPI.',
-    features: ['React Frontend', 'FastAPI Backend', 'Responsive Design', 'Secure APIs'],
+      'Turn raw business data into clear decisions through cleaning, exploratory analysis, KPI reporting, and interactive dashboards.',
+    features: ['Power BI', 'Excel', 'DAX', 'Power Query', 'Data Cleaning'],
+  },
+  {
+    icon: Code2,
+    title: 'Python Development',
+    description:
+      'Build practical Python tools and data workflows that are structured, reliable, and easy to maintain as requirements grow.',
+    features: ['Python', 'Pandas', 'NumPy', 'SQL', 'Automation'],
   },
   {
     icon: BrainCircuit,
-    title: 'AI & Smart Automations',
+    title: 'AI & Machine Learning',
     description:
-      'Integrating intelligent capabilities into your web products — including document Q&A (RAG), custom chatbots, and automated workflows powered by modern LLMs.',
-    features: ['RAG Systems', 'Custom Chatbots', 'LLM Integration', 'Workflow Automation'],
+      'Apply machine-learning concepts to reporting and product ideas, from pattern discovery to predictive and intelligent experiences.',
+    features: ['ML Concepts', 'EDA', 'Feature Analysis', 'NLP Foundations', 'Model Thinking'],
+  },
+  {
+    icon: Layers3,
+    title: 'Web Development',
+    description:
+      'Create responsive web-based experiences that make insights useful, accessible, and simple to act on.',
+    features: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive UI'],
   },
 ];
 
@@ -50,40 +60,58 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'Asklytix',
-    subtitle: 'AI Data Analyst',
+    title: 'RetailPulse Analytics Dashboard',
+    subtitle: 'Power BI · Excel · DAX · Power Query',
     description:
-      'Converts raw tabular datasets (CSV/XLSX) into dynamic visualizations, automated data cleaning pipelines, and executive PDF reports with natural language AI queries.',
-    url: 'https://asklytix.netlify.app/',
-    tags: ['AI', 'Data Analytics', 'Data Viz', 'NLP', 'Reporting', 'Python'],
+      'A retail analysis dashboard built to track sales, profit, customer KPIs, and top or bottom-performing products through a clear executive view.',
+    url: '#contact',
+    tags: ['Business Intelligence', 'KPI Reporting', 'Data Visualization'],
     accent: 'from-cyan-500/20 to-blue-500/10',
   },
   {
-    title: 'Documind',
-    subtitle: 'Semantic RAG',
+    title: 'Global Superstore Sales & Profit',
+    subtitle: 'Power BI · Excel · DAX',
     description:
-      'High-accuracy Retrieval-Augmented Generation platform that enables grounded, contextual natural language conversations over complex multi-page PDF documents.',
-    url: '#',
-    tags: ['RAG', 'FAISS', 'PDF', 'LLM', 'Machine Learning', 'Python'],
+      'Interactive sales and profit analysis focused on regional performance, product segments, shipping impact, and business opportunities.',
+    url: '#contact',
+    tags: ['Power BI', 'Sales Analysis', 'Business Reporting'],
     accent: 'from-emerald-500/20 to-teal-500/10',
   },
   {
-    title: 'PLCForge AI',
-    subtitle: 'Automation LLM',
+    title: 'Data Professionals Survey Dashboard',
+    subtitle: 'Power BI · Power Query · DAX',
     description:
-      'Fine-tuned large language model engineered to synthesize industrial PLC Structured Text and safety-critical Rust controllers with automated deterministic verification.',
-    url: '#',
-    tags: ['Fine-tuning', 'PLC', 'Rust', 'Verification', 'Machine Learning', 'Python'],
+      'A survey dashboard exploring salaries, job roles, programming preferences, and participant patterns in the data profession.',
+    url: '#contact',
+    tags: ['Survey Analysis', 'Power Query', 'Data Storytelling'],
     accent: 'from-amber-500/20 to-orange-500/10',
   },
   {
-    title: 'Prime Video Dashboard',
-    subtitle: 'Business Intelligence',
+    title: 'Blood Donor Finder & Nearby Centers',
+    subtitle: 'Python · Flask · MySQL · HTML · CSS · JavaScript',
     description:
-      'Interactive business intelligence dashboard analyzing 9,600 titles to discover genre patterns, release velocity, audience ratings, and platform growth opportunities.',
-    url: '#',
-    tags: ['BI Dashboard', 'Data Analytics', 'Analytics', 'Data', 'Visualization', 'Python'],
-    accent: 'from-rose-500/20 to-pink-500/10',
+      'A web application connecting donors with nearby blood centers, with donor registration, search, and emergency request flows.',
+    url: '#contact',
+    tags: ['Python Web App', 'Flask', 'MySQL', 'Social Impact'],
+    accent: 'from-rose-500/20 to-red-500/10',
+  },
+  {
+    title: 'CareerGuidance · Career Calculator',
+    subtitle: 'Python · Web Scraping · Data Visualization',
+    description:
+      'A career exploration platform that collects technology trends and presents personalized insights through practical visual tools.',
+    url: '#contact',
+    tags: ['Python', 'Web Scraping', 'Visualization'],
+    accent: 'from-sky-500/20 to-blue-500/10',
+  },
+  {
+    title: 'Real-Life Calculator',
+    subtitle: 'JavaScript · HTML · CSS',
+    description:
+      'A responsive calculator experience designed around everyday financial, planning, and decision-making interactions.',
+    url: '#contact',
+    tags: ['JavaScript', 'Frontend', 'Responsive Design'],
+    accent: 'from-lime-500/20 to-emerald-500/10',
   },
 ];
 
@@ -96,27 +124,23 @@ export interface ProcessStep {
 export const processSteps: ProcessStep[] = [
   {
     number: '01',
-    title: 'Requirements & Planning',
-    description:
-      'We discuss your idea, what pages or features you need, and any preferences. I outline the plan and choose the right tools for your requirements.',
+    title: 'Understand the question',
+    description: 'Clarify the business goal, data available, audience, and the decision the final solution should support.',
   },
   {
     number: '02',
-    title: 'Building & Live Previews',
-    description:
-      'I build your solution and share private preview links with you so you can test it directly in your browser and share feedback early.',
+    title: 'Prepare & explore',
+    description: 'Clean the data or define the application structure, then identify patterns, risks, and the most useful direction.',
   },
   {
     number: '03',
-    title: 'Testing & Refinements',
-    description:
-      'I verify that everything looks great on mobile, tablet, and desktop screens, check form responses, and ensure smooth loading speeds.',
+    title: 'Build the solution',
+    description: 'Create the dashboard, Python workflow, model-informed feature, or responsive web experience with a practical focus.',
   },
   {
     number: '04',
-    title: 'Deployment & Handover',
-    description:
-      'I help you deploy your application live on the web (Vercel, Render, or custom domain) and hand over all source code and instructions.',
+    title: 'Present with clarity',
+    description: 'Refine the result for real users and explain the findings, limitations, and next steps in straightforward language.',
   },
 ];
 
@@ -128,67 +152,63 @@ export interface Advantage {
 
 export const advantages: Advantage[] = [
   {
-    icon: MessageSquare,
-    title: 'Direct Communication',
-    description:
-      'You work directly with me. Quick replies, honest feedback, and regular status check-ins.',
+    icon: LineChart,
+    title: 'Insight-led thinking',
+    description: 'I focus on the question behind the numbers, not just the chart or code in front of me.',
   },
   {
-    icon: Cpu,
-    title: 'AI & Web Development Skills',
-    description:
-      'Strong foundation in React, FastAPI, Python, and practical AI/LLM tools to build modern solutions.',
+    icon: Gauge,
+    title: 'Practical execution',
+    description: 'My work is shaped around useful dashboards, working applications, and outcomes people can act on.',
   },
   {
-    icon: Code2,
-    title: 'Clean Code & Full Handover',
-    description:
-      'All source code and assets are 100% yours with clean, understandable organization.',
+    icon: Database,
+    title: 'Strong data foundation',
+    description: 'Comfortable with cleaning, transformation, SQL, structured analysis, and communicating patterns clearly.',
   },
   {
-    icon: Layers,
-    title: 'Dedicated & Reliable',
-    description:
-      'As a motivated developer, I dedicate my full attention to making sure your project is delivered properly.',
+    icon: BriefcaseBusiness,
+    title: 'Curious and dependable',
+    description: 'I bring a consistent learning mindset, careful execution, and a willingness to understand the full problem.',
   },
 ];
 
 export interface ExperienceItem {
   type: string;
+  period: string;
   title: string;
+  organization: string;
   description: string;
 }
 
 export const experience: ExperienceItem[] = [
   {
-    type: 'Academic',
-    title: 'MCA in Data Science',
-    description:
-      'Specialized in Artificial Intelligence, Deep Learning, Predictive Analytics, and High-Performance Software Systems. Achieved 9.64 CGPA.',
-  },
-  {
-    type: 'Academic',
-    title: 'BS in Computer Science',
-    description:
-      'Comprehensive foundation in Data Structures, Algorithms, Object-Oriented Architecture, Database Engineering, and Mathematics.',
+    type: 'Experience',
+    period: 'Jun 2026 — Present',
+    title: 'Data Analytics / AI-ML Developer',
+    organization: 'Hruta Solutions Pvt. Ltd. · India',
+    description: 'Clean, process, and analyze datasets with Python to identify actionable business patterns. Develop interactive Power BI dashboards and apply analytics and machine-learning concepts to reporting tasks.',
   },
   {
     type: 'Experience',
-    title: 'Data Analytics Internship',
-    description:
-      'Hands-on experience in data cleaning, exploratory data analysis, statistical modeling, and building interactive dashboards. Worked with Python, Pandas, and visualization tools to extract actionable insights from large datasets and present findings to stakeholders.',
+    period: 'Jan 2026 — Jun 2026',
+    title: 'Junior Data Analyst / Python Developer',
+    organization: 'Aptiv · India',
+    description: 'Transformed raw data into structured insights with Python and SQL. Built KPI dashboards and performed data manipulation and preprocessing with Pandas and NumPy.',
   },
   {
-    type: 'Experience',
-    title: 'Python Trainee (Internship)',
-    description:
-      'Completed hands-on software development training in core Python paradigms, algorithmic efficiency, and created production-ready mini-applications applying software design patterns.',
+    type: 'Education',
+    period: 'Apr 2025 — Jun 2027',
+    title: 'Master of Computer Applications',
+    organization: 'RCPET’s Institute of Management Research and Development · Shirpur, Maharashtra',
+    description: 'Currently pursuing an MCA while developing deeper skills across data analytics, Python development, AI/ML, and web-based applications.',
   },
   {
-    type: 'Experience',
-    title: 'Full-Stack AI & GenAI Engineering',
-    description:
-      'Architecting end-to-end full-stack applications with FastAPI & React, evaluating LLM outputs with deterministic safety gates, and building FAISS-powered RAG systems.',
+    type: 'Education',
+    period: 'Aug 2022 — Apr 2025',
+    title: 'Bachelor of Science in Computer Science',
+    organization: 'Rani Laxmibai Mahavidyalaya · Parola, Maharashtra',
+    description: 'Built a foundation in computer science and applied it through data, software, dashboard, and web application projects.',
   },
 ];
 
@@ -200,26 +220,42 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    icon: Bot,
+    icon: BarChart3,
+    title: 'Data Analytics & BI',
+    skills: ['Data Cleaning', 'EDA', 'Statistical Analysis', 'KPI Reporting', 'Power BI', 'DAX', 'Power Query', 'Excel'],
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'Python & Data Tools',
+    skills: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'SQL', 'MySQL', 'PostgreSQL'],
+  },
+  {
+    icon: BrainCircuit,
     title: 'AI & Machine Learning',
-    skills: ['LangChain', 'RAG', 'FAISS', 'OpenAI', 'HuggingFace', 'Fine-tuning', 'Machine Learning', 'Deep Learning'],
+    skills: ['Machine Learning', 'Deep Learning', 'NLP Foundations', 'Predictive Analysis', 'Pattern Recognition', 'AI Concepts'],
   },
   {
-    icon: Server,
-    title: 'Languages & Backend',
-    skills: ['Python', 'FastAPI', 'TypeScript', 'React', 'Node.js', 'REST APIs'],
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud, DevOps & Deployment',
-    skills: ['Vercel', 'Render', 'Docker', 'Git', 'CI/CD', 'AWS'],
-  },
-  {
-    icon: Database,
-    title: 'Data Science & Databases',
-    skills: ['PostgreSQL', 'Pandas', 'NumPy', 'Scikit-learn', 'Data Viz', 'ETL', 'Data Analytics', 'Statistical Analysis', 'Power BI'],
+    icon: Code2,
+    title: 'Web & Developer Tools',
+    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Flask', 'REST APIs', 'Git', 'GitHub'],
   },
 ];
+
+export const certifications = [
+  'Basic to Advanced Microsoft Power BI — Microsoft',
+  'Basic to Advanced Microsoft Excel — Microsoft',
+  'Basic to Advanced SQL — Microsoft',
+  'Python for Automation — IIT Bombay',
+];
+
+export const achievements = [
+  'National-level paper presentation at AIC 2026: Personal Data Security in the Digital Age',
+  'Avishkar 2025: College-level research presentation',
+  'CSI Project Completion — Consolation Rank, University-Level 2025–26',
+  'Best Performing Employee — Internship Award at Hruta Solutions Pvt. Ltd.',
+];
+
+export const languages = ['English', 'Hindi', 'Marathi'];
 
 export interface NavLink {
   label: string;
@@ -227,9 +263,9 @@ export interface NavLink {
 }
 
 export const navLinks: NavLink[] = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Process', href: '#process' },
+  { label: 'Domains', href: '#services' },
+  { label: 'Projects', href: '#work' },
+  { label: 'Approach', href: '#process' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
