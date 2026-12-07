@@ -41,6 +41,9 @@ body.modal-open { overflow: hidden; }
   .mobile-nav-link { @apply py-2 text-sm font-medium text-ink-300 transition-colors hover:text-white; }
   .filter-tab { @apply rounded-lg border border-white/10 px-4 py-2 text-sm text-ink-400 transition-all hover:border-accent/30 hover:text-white; }
   .filter-tab-active { @apply border-accent/40 bg-accent/10 text-accent-light; }
+  .hero-photo-frame { @apply relative aspect-[4/5] overflow-hidden bg-ink-700/50; }
+  .hero-photo { @apply h-full w-full object-cover object-[50%_34%]; }
+  .hero-photo-shade { @apply absolute inset-0 bg-gradient-to-t from-ink-950/85 via-transparent to-ink-950/5; }
   .project-visual { @apply relative flex h-48 items-center justify-center overflow-hidden border-b border-white/10; }
   .project-modal-visual { @apply relative flex h-44 items-center justify-center overflow-hidden border-b border-white/10; }
   .project-placeholder { @apply flex flex-col items-center gap-2 text-center text-xs font-mono tracking-wide text-white/70; }

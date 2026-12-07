@@ -42,14 +42,14 @@ export default function Hero() {
 
           <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative max-w-md lg:ml-auto w-full">
             <div className="absolute -inset-3 border border-accent/20 rounded-[2rem] rotate-3" aria-hidden="true" />
-            <div className="relative surface-card p-4 sm:p-5">
-              <div className="aspect-[4/4.5] rounded-xl overflow-hidden bg-ink-700/50 border border-white/10">
-                <img src="/assets/images/Darshansonawane_image.jpeg" alt="Darshan Sonawane" className="w-full h-full object-cover object-top" />
+            <div className="relative surface-card p-3 sm:p-4">
+              <div className="hero-photo-frame rounded-xl overflow-hidden border border-white/10">
+                <img src="/assets/images/Darshansonawane_image.jpeg" alt="Official portrait of Darshan Sonawane" className="hero-photo" />
+                <div className="hero-photo-shade" aria-hidden="true" />
+                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-lg border border-white/20 bg-ink-950/60 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-white backdrop-blur-sm"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> Official profile</div>
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4"><div><p className="font-display text-xl font-semibold text-white">Darshan Sonawane</p><p className="text-sm text-white/75 mt-1">Data Analyst · Python Developer</p></div><span className="font-mono text-xs text-accent-light">/ 01</span></div>
               </div>
-              <div className="pt-5 px-1 pb-1 flex items-end justify-between gap-4">
-                <div><p className="font-display text-xl font-semibold text-white">Data with direction.</p><p className="text-sm text-ink-400 mt-1">Analytics · Python · Web</p></div>
-                <span className="font-mono text-xs text-accent">/ 01</span>
-              </div>
+              <div className="flex items-center justify-between gap-4 px-1 pt-4"><p className="text-sm text-ink-400">Based in {profile.location.split(',')[0]}</p><span className="text-xs font-mono text-accent">AVAILABLE</span></div>
             </div>
           </motion.div>
         </div>
