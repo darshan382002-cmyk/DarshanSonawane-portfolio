@@ -2,7 +2,7 @@ import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from 'lucide-reac
 import { motion } from 'framer-motion';
 import { profile, socialLinks, stats } from '@/lib/data';
 
-const socialIcons = { Linkedin, Github, Email: Mail };
+const socialIcons = { LinkedIn: Linkedin, GitHub: Github, Email: Mail };
 
 export default function Hero() {
   return (
