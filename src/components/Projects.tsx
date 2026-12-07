@@ -1,41 +1,51 @@
-import { ArrowUpRight } from 'lucide-react';
-import { projects } from '@/lib/data';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { ArrowUpRight, ExternalLink, ImageOff, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { projects, type Project, type ProjectCategory } from '@/lib/data';
 import { useInView } from '@/hooks/useInView';
+
+type ProjectFilter = 'All' | ProjectCategory;
+const filters: ProjectFilter[] = ['All', 'Power BI', 'Python', 'Web'];
 
 export default function Projects() {
   const { ref, inView } = useInView();
+  const [filter, setFilter] = useState<ProjectFilter>('All');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedProject(null); };
+    if (selectedProject) { document.body.classList.add('modal-open'); window.addEventListener('keydown', closeOnEscape); }
+    return () => { document.body.classList.remove('modal-open'); window.removeEventListener('keydown', closeOnEscape); };
+  }, [selectedProject]);
+
+  const visibleProjects = filter === 'All' ? projects : projects.filter((project) => project.categories.includes(filter));
+  const handlePlaceholderLink = (event: MouseEvent<HTMLAnchorElement>) => { if (event.currentTarget.getAttribute('href') === '#') event.preventDefault(); };
 
   return (
-    <section id="work" ref={ref} className="section-padding relative overflow-hidden">
-      <div className="absolute top-1/2 left-0 w-72 h-72 bg-glow-blue/5 rounded-full blur-[100px] -translate-y-1/2" />
+    <section id="projects" ref={ref} className="section-padding section-tint relative overflow-hidden">
       <div className="section-container relative">
-        <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 ${inView ? 'animate-fade-in-up' : 'opacity-0-init'}`}>
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm text-accent font-medium mb-4"><span className="w-8 h-px bg-accent" /> SELECTED WORK</div>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">Projects with a point of view.</h2>
-            <p className="mt-4 text-ink-300 text-lg">A selection of dashboards, Python applications, web projects, and analytical experiences from my portfolio.</p>
-          </div>
-          <span className="font-mono text-xs text-ink-500 tracking-[0.18em] uppercase">2025 — 2026</span>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl"><p className="eyebrow">04 / Featured projects</p><h2 className="section-title">Work that shows how I think.</h2><p className="section-copy">Open a case study to see the problem, approach, tools, and the exact places where project evidence still needs to be added.</p></div>
+          <span className="font-mono text-xs text-ink-500 tracking-[0.16em] uppercase">Case studies / 04</span>
+        </motion.div>
+
+        <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter projects by category">
+          {filters.map((item) => <button key={item} type="button" role="tab" aria-selected={filter === item} onClick={() => setFilter(item)} className={`filter-tab ${filter === item ? 'filter-tab-active' : ''}`}>{item}</button>)}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-5">
-          {projects.map((project, i) => (
-            <a key={project.title} href={project.url} className={`group relative glass-card-hover overflow-hidden p-7 lg:p-8 ${inView ? 'animate-fade-in-up' : 'opacity-0-init'}`} style={{ animationDelay: `${i * 100}ms` }}>
-              <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none`} />
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-7">
-                  <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
-                  <ArrowUpRight className="w-5 h-5 text-ink-400 group-hover:text-accent group-hover:rotate-45 transition-all duration-300" />
-                </div>
-                <h3 className="font-display text-2xl font-bold text-white mb-2">{project.title}</h3>
-                <p className="text-sm text-accent font-medium mb-4">{project.subtitle}</p>
-                <p className="text-ink-300 leading-relaxed mb-6">{project.description}</p>
-                <div className="flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="px-3 py-1.5 rounded-lg bg-ink-700/40 border border-white/5 text-xs font-medium text-ink-300 group-hover:border-accent/20 transition-colors">{tag}</span>)}</div>
-              </div>
-            </a>
-          ))}
+        <div className="grid md:grid-cols-2 gap-5" aria-live="polite">
+          {visibleProjects.map((project, index) => <motion.article layout key={project.title} initial={{ opacity: 0, y: 18 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.45, delay: index * 0.08 }} className="surface-card-hover overflow-hidden group">
+            <button type="button" onClick={() => setSelectedProject(project)} className="w-full text-left">
+              <div className={`project-visual bg-gradient-to-br ${project.accent}`}><div className="project-placeholder"><ImageOff className="w-5 h-5" aria-hidden="true" /><span>{project.screenshot}</span></div><span className="absolute top-4 left-4 font-mono text-xs text-white/70">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span><ArrowUpRight className="absolute top-4 right-4 w-5 h-5 text-white/70 group-hover:text-white group-hover:rotate-45 transition-all" aria-hidden="true" /></div>
+              <div className="p-6 lg:p-7"><div className="flex flex-wrap gap-2 mb-4">{project.categories.map((category) => <span key={category} className="eyebrow-chip">{category}</span>)}</div><h3 className="font-display text-2xl font-semibold text-white mb-3">{project.title}</h3><p className="text-ink-400 leading-relaxed mb-5">{project.description}</p><div className="flex flex-wrap gap-2">{project.tools.map((tool) => <span key={tool} className="chip">{tool}</span>)}</div><span className="inline-flex items-center gap-2 text-sm text-accent mt-6">View case study <ArrowUpRight className="w-4 h-4" /></span></div>
+            </button>
+          </motion.article>)}
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedProject && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}><motion.div role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="project-modal" initial={{ opacity: 0, y: 20, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.98 }} onClick={(event) => event.stopPropagation()}><div className={`project-modal-visual bg-gradient-to-br ${selectedProject.accent}`}><div className="project-placeholder"><ImageOff className="w-6 h-6" aria-hidden="true" /><span>{selectedProject.screenshot}</span></div><button type="button" onClick={() => setSelectedProject(null)} className="modal-close" aria-label="Close project details"><X className="w-5 h-5" /></button></div><div className="p-6 lg:p-8"><div className="flex flex-wrap gap-2 mb-4">{selectedProject.categories.map((category) => <span key={category} className="eyebrow-chip">{category}</span>)}</div><h2 id="project-dialog-title" className="font-display text-3xl font-semibold text-white mb-3">{selectedProject.title}</h2><p className="text-ink-300 leading-relaxed mb-7">{selectedProject.description}</p><div className="grid sm:grid-cols-2 gap-5 mb-7"><div><h3 className="modal-label">Problem</h3><p className="modal-copy">{selectedProject.problem}</p></div><div><h3 className="modal-label">Approach</h3><p className="modal-copy">{selectedProject.approach}</p></div><div><h3 className="modal-label">Key insight</h3><p className="modal-copy">{selectedProject.keyInsights}</p></div><div><h3 className="modal-label">Outcome</h3><p className="modal-copy">{selectedProject.outcome}</p></div></div><div className="flex flex-wrap gap-2 mb-7">{selectedProject.tools.map((tool) => <span key={tool} className="chip">{tool}</span>)}</div><div className="flex flex-wrap gap-3"><a href={selectedProject.liveDemo} onClick={handlePlaceholderLink} className="btn-primary text-sm">Live Demo <ExternalLink className="w-4 h-4" /></a><a href={selectedProject.github} onClick={handlePlaceholderLink} className="btn-ghost text-sm">GitHub <ExternalLink className="w-4 h-4" /></a></div></div></motion.div></motion.div>}
+      </AnimatePresence>
     </section>
   );
 }
