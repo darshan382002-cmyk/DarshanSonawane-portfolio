@@ -20,6 +20,7 @@
 - Single-page layout with sticky navbar (active-section highlight): Hero → About (Quick facts card) → Experience timeline → Projects (case-study cards + modals, filter tabs) → Skills grouped cards (no percentage bars) → Certifications badges → Achievements → Education → Contact → Footer with back-to-top.
 - Official profile photo: tightly cropped professional treatment, visible in hero; framing/badge treatment refined to keep face as focus — preserve when touching hero.
 - Recruiter extras: sticky Download Resume button, click-to-copy email/phone, JSON-LD Person schema, OG tags, print-friendly styles, smooth scrolling.
+- **Project screenshots fill their full available container space** (cards and case-study modals): edge-to-edge, no leftover padding/margins on sides or top/bottom, cropped to fit — per explicit user preference.
 
 ## Decisions, constraints & rationale
 
@@ -29,8 +30,8 @@
 - Contact form via Formspree with clearly marked placeholder key; resume served at `/public/Darshan_Sonawane_Resume.pdf`; optional Plausible/GA analytics placeholder.
 - README covers content edits, screenshots, resume swap, Vercel/Netlify deploy.
 - Icon-map platform keys are case-sensitive and must match data exactly (e.g. "Linkedin" vs "LinkedIn").
-- **Real dashboard screenshots added** (3) to Power BI projects in "Work that shows how I think": RetailPulse Analytics Dashboard, Global Superstore Sales & Profit Analysis, Data Professionals Survey Dashboard — shown in project cards + case-study modals with alt text, responsive sizing, lazy loading. Blood Donor project still has `[ADD SCREENSHOT]` placeholder.
-- Asset paths must match filenames exactly; verify builds after asset changes (type check, lint, production build all pass).
+- **3 real dashboard screenshots** in Power BI projects ("Work that shows how I think"): RetailPulse Analytics, Global Superstore Sales & Profit, Data Professionals Survey — in cards + modals with alt text, responsive sizing, lazy loading. Blood Donor project still has `[ADD SCREENSHOT]` placeholder.
+- Asset paths must match filenames exactly; verify builds after asset changes (type check, lint, production build all pass — currently passing).
 
 ## Open questions & assumptions
 
