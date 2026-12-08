@@ -71,6 +71,7 @@ export interface Project {
   keyInsights: string;
   outcome: string;
   screenshot: string;
+  screenshotAlt: string;
   github: string;
   liveDemo: string;
   accent: string;
@@ -86,7 +87,8 @@ export const projects: Project[] = [
     approach: 'Cleaned and transformed the dataset with Power Query, then built interactive visuals and DAX measures in Power BI.',
     keyInsights: '[ADD KEY INSIGHT] Add a verified finding from the dashboard here.',
     outcome: 'A structured dashboard experience for exploring retail performance and business KPIs.',
-    screenshot: '[ADD SCREENSHOT]',
+    screenshot: '/assets/images/image.png',
+    screenshotAlt: 'RetailPulse Analytics Dashboard showing retail KPIs, revenue charts, regional summaries, and product performance.',
     github: '#',
     liveDemo: '#',
     accent: 'from-cyan-500/20 to-blue-500/10',
@@ -100,7 +102,8 @@ export const projects: Project[] = [
     approach: 'Prepared the data, defined DAX measures, and designed interactive visuals to compare business performance across dimensions.',
     keyInsights: '[ADD KEY INSIGHT] Add a verified regional or profitability finding here.',
     outcome: 'A visual analysis experience for reviewing sales and profit performance.',
-    screenshot: '[ADD SCREENSHOT]',
+    screenshot: '/assets/images/image%20copy.png',
+    screenshotAlt: 'Global Superstore Sales and Profit Analysis dashboard showing sales, profit, geography, and category visuals.',
     github: '#',
     liveDemo: '#',
     accent: 'from-emerald-500/20 to-teal-500/10',
@@ -114,7 +117,8 @@ export const projects: Project[] = [
     approach: 'Cleaned and transformed the survey data in Power Query, then created visuals to explore responses and industry patterns.',
     keyInsights: '[ADD KEY INSIGHT] Add a verified survey pattern here.',
     outcome: 'A clear dashboard for exploring responses and data-profession trends.',
-    screenshot: '[ADD SCREENSHOT]',
+    screenshot: '/assets/images/image%20copy%202.png',
+    screenshotAlt: 'Data Professionals Survey dashboard showing locations, job titles, programming languages, and satisfaction measures.',
     github: '#',
     liveDemo: '#',
     accent: 'from-amber-500/20 to-orange-500/10',
@@ -129,6 +133,7 @@ export const projects: Project[] = [
     keyInsights: '[ADD KEY INSIGHT] Add a verified usability or workflow insight here.',
     outcome: 'A connected web workflow for donor discovery and emergency request management.',
     screenshot: '[ADD SCREENSHOT]',
+    screenshotAlt: '',
     github: '#',
     liveDemo: '#',
     accent: 'from-rose-500/20 to-red-500/10',

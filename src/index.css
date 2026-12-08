@@ -47,6 +47,7 @@ body.modal-open { overflow: hidden; }
   .project-visual { @apply relative flex h-48 items-center justify-center overflow-hidden border-b border-white/10; }
   .project-modal-visual { @apply relative flex h-44 items-center justify-center overflow-hidden border-b border-white/10; }
   .project-placeholder { @apply flex flex-col items-center gap-2 text-center text-xs font-mono tracking-wide text-white/70; }
+  .project-screenshot { @apply h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]; }
   .modal-backdrop { @apply fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm; }
   .project-modal { @apply max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-ink-900 shadow-2xl shadow-black/40; }
   .modal-close { @apply absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-black/20 text-white transition-colors hover:bg-black/40; }
