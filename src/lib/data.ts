@@ -260,10 +260,10 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: '2', label: 'Industry roles' },
-  { value: '4', label: 'Featured projects' },
-  { value: '6', label: 'Certifications' },
-  { value: '1', label: 'Internship award' },
+  { value: String(experience.length), label: 'Industry roles' },
+  { value: String(projects.length), label: 'Featured projects' },
+  { value: String(certifications.length), label: 'Certifications' },
+  { value: String(achievements.filter((achievement) => achievement.includes('Internship Award')).length), label: 'Internship award' },
 ];
 
 export const socialLinks = [

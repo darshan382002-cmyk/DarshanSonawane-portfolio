@@ -1,10 +1,13 @@
-import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowDown, Download, Github, GripVertical, Linkedin, Mail, MapPin } from 'lucide-react';
+import { motion, Reorder } from 'framer-motion';
 import { profile, socialLinks, stats } from '@/lib/data';
+import { useState } from 'react';
 
 const socialIcons = { LinkedIn: Linkedin, GitHub: Github, Email: Mail };
 
 export default function Hero() {
+  const [statItems, setStatItems] = useState(stats);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20">
       <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-30" aria-hidden="true" />
@@ -54,8 +57,11 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <div className="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 border-y border-white/10 divide-x divide-white/10">
-          {stats.map((stat) => <div key={stat.label} className="py-5 px-4 first:pl-0 lg:px-6"><p className="font-display text-3xl font-semibold text-white">{stat.value}</p><p className="text-xs sm:text-sm text-ink-500 mt-1">{stat.label}</p></div>)}
+        <div className="mt-16 lg:mt-20">
+          <div className="mb-3 flex items-center justify-between gap-4"><p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">Recruiter snapshot</p><p className="inline-flex items-center gap-1.5 text-[11px] text-ink-500"><GripVertical className="w-3.5 h-3.5 text-accent" /> Drag to reorder</p></div>
+          <Reorder.Group axis="x" values={statItems} onReorder={setStatItems} aria-label="Recruiter KPI snapshot" className="flex flex-wrap border-y border-white/10 divide-x divide-y divide-white/10 lg:flex-nowrap lg:divide-y-0">
+            {statItems.map((stat) => <Reorder.Item key={stat.label} value={stat} whileDrag={{ scale: 1.03, zIndex: 10 }} className="group relative w-1/2 cursor-grab touch-none select-none py-5 px-4 active:cursor-grabbing lg:w-auto lg:flex-1 lg:px-6" title="Drag to reorder this KPI"><div className="flex items-start justify-between gap-3"><div><p className="font-display text-3xl font-semibold text-white">{stat.value}</p><p className="text-xs sm:text-sm text-ink-500 mt-1">{stat.label}</p></div><GripVertical className="mt-1 h-4 w-4 text-ink-600 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" /></div></Reorder.Item>)}
+          </Reorder.Group>
         </div>
       </div>
     </section>
