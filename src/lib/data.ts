@@ -192,12 +192,12 @@ export const skillCategories: SkillCategory[] = [
   {
     icon: Code2,
     title: 'Programming',
-    skills: ['Python', 'SQL', 'Java'],
+    skills: ['Python', 'SQL', 'Java', 'C', 'C++'],
   },
   {
     icon: Database,
     title: 'Libraries',
-    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+    skills: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Scikit-learn', 'SciPy', 'OpenPyXL'],
   },
   {
     icon: FileSpreadsheet,
@@ -212,7 +212,7 @@ export const skillCategories: SkillCategory[] = [
   {
     icon: BrainCircuit,
     title: 'Additional',
-    skills: ['Machine Learning', 'Deep Learning', 'Generative AI'],
+    skills: ['Machine Learning', 'Deep Learning', 'Generative AI', 'Big Data'],
   },
 ];
 
