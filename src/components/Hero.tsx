@@ -5,8 +5,11 @@ import { useState } from 'react';
 
 const socialIcons = { LinkedIn: Linkedin, GitHub: Github, Email: Mail };
 
+const openToWorkLine = `${profile.openRoles.slice(0, -1).join(' / ')} and ${profile.openRoles[profile.openRoles.length - 1]}`;
+
 export default function Hero() {
   const [statItems, setStatItems] = useState(stats);
+  const [roles, setRoles] = useState(profile.openRoles);
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20">
@@ -15,12 +18,14 @@ export default function Hero() {
       <div className="absolute top-1/3 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[140px]" aria-hidden="true" />
 
       <div className="section-container relative z-10 w-full">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="mb-10 flex justify-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/30 bg-accent/10 text-center">
+            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+            <span className="text-sm text-accent-light font-medium">Open to work: {openToWorkLine}</span>
+          </div>
+        </motion.div>
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 items-center">
           <div>
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-accent/30 bg-accent/10 mb-7">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-              <span className="text-sm text-accent-light font-medium">Open to work: Entry-level Data Analyst / Python Developer roles</span>
-            </motion.div>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.1 }} className="font-mono text-sm text-accent mb-5">DARSHAN SONAWANE</motion.p>
             <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.12 }} className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.02] tracking-tight max-w-4xl">
               I turn raw data into <span className="gradient-text">clear business insights.</span>
@@ -62,6 +67,16 @@ export default function Hero() {
           <Reorder.Group axis="x" values={statItems} onReorder={setStatItems} aria-label="Recruiter KPI snapshot" className="flex flex-wrap border-y border-white/10 divide-x divide-y divide-white/10 lg:flex-nowrap lg:divide-y-0">
             {statItems.map((stat) => <Reorder.Item key={stat.label} value={stat} dragListener whileDrag={{ scale: 1.03, zIndex: 10 }} aria-roledescription="draggable KPI card" className="group relative w-1/2 cursor-grab touch-none select-none py-5 px-4 active:cursor-grabbing lg:w-auto lg:flex-1 lg:px-6" title="Drag to reorder this KPI"><div className="flex items-start justify-between gap-3"><div><p className="font-display text-3xl font-semibold text-white">{stat.value}</p><p className="text-xs sm:text-sm text-ink-500 mt-1">{stat.label}</p></div><GripVertical className="mt-1 h-4 w-4 text-ink-600 opacity-70 transition-opacity group-hover:text-accent" aria-hidden="true" /></div></Reorder.Item>)}
           </Reorder.Group>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">Open roles</p>
+            <Reorder.Group axis="x" values={roles} onReorder={setRoles} aria-label="Open to work roles" className="flex flex-wrap items-center gap-2">
+              {roles.map((role) => (
+                <Reorder.Item key={role} value={role} dragListener whileDrag={{ scale: 1.05, zIndex: 10 }} aria-roledescription="draggable role chip" title="Drag to reorder" className="inline-flex cursor-grab touch-none select-none items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-ink-300 active:cursor-grabbing">
+                  <GripVertical className="h-3 w-3 text-accent" aria-hidden="true" /> {role}
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </div>
         </div>
       </div>
     </section>

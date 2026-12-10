@@ -15,6 +15,7 @@ export const profile = {
   name: 'Darshan Sonawane',
   shortName: 'Darshan',
   title: 'Data Analyst | Python Developer | AI/ML Enthusiast',
+  openRoles: ['Data Analyst', 'Python Developer', 'AI/ML Engineer', 'Software Engineer'],
   location: 'Parola, Maharashtra, India',
   email: 'darshan382002@gmail.com',
   phone: '+91 9356014612',
@@ -53,7 +54,7 @@ export const services: Service[] = [
   },
   {
     icon: FileCode2,
-    title: 'Web Applications',
+    title: 'Software Engineering & Web Apps',
     description: 'Create responsive web-based tools that make workflows, data, and insights easier for people to use.',
     features: ['HTML', 'CSS', 'JavaScript', 'Flask', 'Django'],
   },
@@ -276,7 +277,7 @@ export const quickFacts = [
   { label: 'Location', value: profile.location },
   { label: 'Education', value: 'MCA candidate · B.Sc. Computer Science' },
   { label: 'Languages', value: languages.join(' · ') },
-  { label: 'Availability', value: 'Open to entry-level roles' },
+  { label: 'Availability', value: 'Open across analytics, Python, AI/ML, and software engineering' },
 ];
 
 export const aboutHighlights = [
