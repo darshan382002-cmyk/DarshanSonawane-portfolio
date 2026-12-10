@@ -21,9 +21,12 @@
 - Subtle scroll-reveal (Framer Motion), smooth hover states; mobile-first responsive, WCAG AA, keyboard navigation, semantic HTML.
 - Single-page layout with sticky navbar (active-section highlight): Hero → About (Quick facts card) → Experience timeline → Projects (case-study cards + modals, filter tabs) → Skills grouped cards (no percentage bars) → Certifications badges → Achievements → Education → Contact → Footer with back-to-top.
 - Recruiter extras: sticky Download Resume button, click-to-copy email/phone, JSON-LD Person schema, OG tags, print-friendly styles, smooth scrolling.
-- **Open To Work line**: full-width bold badge at the very top of Hero (above name/title), centered, text driven from data file. No "entry-level" wording — reads "Open to work: Data Analyst / Python Developer / AI/ML Engineer and Software Engineer".
-- Hero has four KPI cards (Industry roles, Featured projects, Certifications, Internship award), **computed dynamically from `data`**, plus an "Open roles" row of four chips (Data Analyst, Python Developer, AI/ML Engineer, Software Engineer) sourced from data.
-- **KPI cards + Open roles chips are draggable to reorder** via cursor: clear drag affordance, drag cursor, smooth Framer Motion animation, mobile-friendly layout. Preserve when touching Hero.
+- **Hero KPI system (current design)**:
+  - Full-width "Open to work: ..." badge at very top of Hero, centered, driven from data file.
+  - Single KPI strip below: each of the four domains (Data Analyst, Python Developer, AI/ML Engineer, Software Engineer) is its **own KPI card** (as a green "Open to work" pill style), followed by 4 info KPI cards — Industry roles, Featured projects, Certifications, Internship award. The old separate "Open roles" chips row was removed.
+  - Every KPI card is fully dynamic: **draggable to reorder** (cursor affordance, Framer Motion animation, mobile-friendly) and **click-togglable active/inactive** with a visible toggle switch — inactive cards dim; keyboard toggle via Enter/Space.
+  - Role chips sync with KPI card state: deactivating a card shows its role as strikethrough/cut.
+  - All values **computed dynamically from `data`**.
 - **Images must be shown fully, never cropped**: dashboard screenshots at full original aspect ratio, edge-to-edge in cards/modals; portrait shown whole, face clearly visible.
 
 ## Decisions, constraints & rationale
@@ -43,4 +46,5 @@
 - Resume PDF not yet confirmed present at `/public/Darshan_Sonawane_Resume.pdf`; certificate links and Blood Donor screenshot remain placeholders pending user assets.
 - Assumption: Formspree (not EmailJS) is the form backend; name/email/message fields only — confirm if more are wanted.
 - Experience dates (2026 "Present"/completed) taken as given; not verified.
+- KPI active/inactive toggle state is session-only (not persisted) — confirm if user wants persistence.
 - User responds in Marathi and English; default to the language of each new user message (user request in English, assistant replied in Marathi last turn).

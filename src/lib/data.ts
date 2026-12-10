@@ -260,11 +260,25 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const stats = [
+const stats = [
   { value: String(experience.length), label: 'Industry roles' },
   { value: String(projects.length), label: 'Featured projects' },
   { value: String(certifications.length), label: 'Certifications' },
   { value: String(achievements.filter((achievement) => achievement.includes('Internship Award')).length), label: 'Internship award' },
+];
+
+export type KpiKind = 'stat' | 'role';
+
+export interface KpiCard {
+  id: string;
+  value: string;
+  label: string;
+  kind: KpiKind;
+}
+
+export const kpiCards: KpiCard[] = [
+  ...profile.openRoles.map((role) => ({ id: `role-${role}`, value: role, label: 'Open to work', kind: 'role' as const })),
+  ...stats.map((stat) => ({ ...stat, id: `stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`, kind: 'stat' as const })),
 ];
 
 export const socialLinks = [

@@ -1,6 +1,6 @@
 import { ArrowDown, Download, Github, GripVertical, Linkedin, Mail, MapPin } from 'lucide-react';
 import { motion, Reorder } from 'framer-motion';
-import { profile, socialLinks, stats } from '@/lib/data';
+import { kpiCards, profile, socialLinks } from '@/lib/data';
 import { useState } from 'react';
 
 const socialIcons = { LinkedIn: Linkedin, GitHub: Github, Email: Mail };
@@ -8,8 +8,10 @@ const socialIcons = { LinkedIn: Linkedin, GitHub: Github, Email: Mail };
 const openToWorkLine = `${profile.openRoles.slice(0, -1).join(' / ')} and ${profile.openRoles[profile.openRoles.length - 1]}`;
 
 export default function Hero() {
-  const [statItems, setStatItems] = useState(stats);
-  const [roles, setRoles] = useState(profile.openRoles);
+  const [items, setItems] = useState(kpiCards);
+  const [disabled, setDisabled] = useState<Record<string, boolean>>({});
+
+  const toggle = (id: string) => setDisabled((current) => ({ ...current, [id]: !current[id] }));
 
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20">
@@ -63,19 +65,48 @@ export default function Hero() {
         </div>
 
         <div className="mt-16 lg:mt-20">
-          <div className="mb-3 flex items-center justify-between gap-4"><p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">Recruiter snapshot</p><p className="inline-flex items-center gap-1.5 text-[11px] text-ink-500"><GripVertical className="w-3.5 h-3.5 text-accent" /> Drag to reorder</p></div>
-          <Reorder.Group axis="x" values={statItems} onReorder={setStatItems} aria-label="Recruiter KPI snapshot" className="flex flex-wrap border-y border-white/10 divide-x divide-y divide-white/10 lg:flex-nowrap lg:divide-y-0">
-            {statItems.map((stat) => <Reorder.Item key={stat.label} value={stat} dragListener whileDrag={{ scale: 1.03, zIndex: 10 }} aria-roledescription="draggable KPI card" className="group relative w-1/2 cursor-grab touch-none select-none py-5 px-4 active:cursor-grabbing lg:w-auto lg:flex-1 lg:px-6" title="Drag to reorder this KPI"><div className="flex items-start justify-between gap-3"><div><p className="font-display text-3xl font-semibold text-white">{stat.value}</p><p className="text-xs sm:text-sm text-ink-500 mt-1">{stat.label}</p></div><GripVertical className="mt-1 h-4 w-4 text-ink-600 opacity-70 transition-opacity group-hover:text-accent" aria-hidden="true" /></div></Reorder.Item>)}
+          <div className="mb-3 flex items-center justify-between gap-4"><p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">Recruiter snapshot</p><p className="inline-flex items-center gap-1.5 text-[11px] text-ink-500"><GripVertical className="w-3.5 h-3.5 text-accent" /> Drag to reorder · Click to activate / deactivate</p></div>
+          <Reorder.Group axis="x" values={items} onReorder={setItems} aria-label="Recruiter KPI snapshot" className="flex flex-wrap border-y border-white/10 divide-x divide-y divide-white/10 lg:flex-nowrap lg:divide-y-0">
+            {items.map((item) => {
+              const isOff = disabled[item.id] === true;
+              return (
+                <Reorder.Item
+                  key={item.id}
+                  value={item}
+                  dragListener
+                  whileDrag={{ scale: 1.03, zIndex: 10 }}
+                  aria-roledescription="draggable KPI card"
+                  onClick={() => toggle(item.id)}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={!isOff}
+                  onKeyDown={(event: React.KeyboardEvent) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(item.id); } }}
+                  title="Drag to reorder · Click to activate or deactivate"
+                  className={`group relative w-1/2 cursor-grab touch-none select-none py-5 px-4 transition-opacity active:cursor-grabbing lg:w-auto lg:flex-1 lg:px-6 ${isOff ? 'opacity-35 saturate-0' : 'opacity-100'}`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      {item.kind === 'stat' ? (
+                        <p className="font-display text-3xl font-semibold text-white">{item.value}</p>
+                      ) : (
+                        <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent-light">{item.value}</span>
+                      )}
+                      <p className="text-xs sm:text-sm text-ink-500 mt-1">{item.label}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${isOff ? 'bg-ink-600' : 'bg-accent'}`} aria-hidden="true">
+                        <span className={`h-3 w-3 rounded-full bg-white transition-transform ${isOff ? 'translate-x-0.5' : 'translate-x-3.5'}`} />
+                      </span>
+                      <GripVertical className="h-4 w-4 text-ink-600 opacity-70 transition-opacity group-hover:text-accent" aria-hidden="true" />
+                    </div>
+                  </div>
+                </Reorder.Item>
+              );
+            })}
           </Reorder.Group>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">Open roles</p>
-            <Reorder.Group axis="x" values={roles} onReorder={setRoles} aria-label="Open to work roles" className="flex flex-wrap items-center gap-2">
-              {roles.map((role) => (
-                <Reorder.Item key={role} value={role} dragListener whileDrag={{ scale: 1.05, zIndex: 10 }} aria-roledescription="draggable role chip" title="Drag to reorder" className="inline-flex cursor-grab touch-none select-none items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-ink-300 active:cursor-grabbing">
-                  <GripVertical className="h-3 w-3 text-accent" aria-hidden="true" /> {role}
-                </Reorder.Item>
-              ))}
-            </Reorder.Group>
+            {profile.openRoles.map((role) => { const off = disabled[`role-${role}`] === true; return <span key={role} className={`inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs ${off ? 'text-ink-600 line-through' : 'text-ink-300'}`}>{role}</span>; })}
           </div>
         </div>
       </div>
